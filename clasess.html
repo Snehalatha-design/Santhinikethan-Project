@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Santhi Nikethan - Classes & Branches</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Montserrat", Sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* ========== HEADER WITH MOBILE MENU (EXACT SAME AS team.html) ========== */
+        header {
+            background:green;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 21px;
+        }
+
+        .nav-menu a {
+            padding: 8px 12px;
+            border: 1px solid #000;
+            text-decoration: none;
+            color: #000;
+            /* background: #8fa1bd; */
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: #000;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: calc(100vh - 75px);
+                background: #8fa1bd;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+                gap: 15px;
+                transition: left 0.4s ease-in-out;
+                box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2);
+                z-index: 999;
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                width: 100%;
+                text-align: left;
+                padding: 12px 15px;
+                font-size: 16px;
+            }
+
+            .menu-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 998;
+                display: none;
+            }
+
+            .menu-overlay.active {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo img {
+                height: 35px;
+            }
+
+            .menu-toggle {
+                font-size: 24px;
+            }
+        }
+
+        /* ========= MAIN CONTAINER (PRESERVED) ========= */
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 40px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* LEFT CONTENT */
+        .left {
+            flex: 3;
+        }
+
+        /* IMAGE GRID */
+        .gallery {
+            display: grid;
+            grid-template-columns: 2fr 2fr;
+            gap: 10px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .small-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* CURRICULUM */
+        .curriculum {
+            margin-top: 20px;
+        }
+
+        .curriculum h2 {
+            color: #2c3e66;
+            margin-bottom: 10px;
+        }
+
+        .curriculum p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* RIGHT SIDEBAR */
+        .right {
+            flex: 1.2;
+        }
+
+        /* SEARCH */
+        .search-box {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .search-box button {
+            padding: 10px 15px;
+            background: #ff4da6;
+            border: none;
+            color: #fff;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+
+        /* CARD */
+        .card {
+            background: #6c87b5;
+            padding: 20px;
+            border-radius: 15px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            margin: 15px 0;
+        }
+
+        .card button {
+            background: #ff4da6;
+            border: none;
+            padding: 10px 20px;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* CONTACT */
+        .contact {
+            margin-top: 20px;
+        }
+
+        .contact h3 {
+            border-bottom: 2px solid #ff4da6;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            font-size: 14px;
+            color: #555;
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        .contact i {
+            color: #ff4da6;
+            margin-right: 8px;
+        }
+
+        /* COURSES SECTION */
+        .courses {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .course-card {
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-card img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .course-card h3 {
+            margin-top: 10px;
+            color: #2c3e66;
+            font-weight: 700;
+        }
+
+        .course-card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* ========= BRANCHES SECTION (PRESERVED) ========= */
+        .branches {
+            padding: 80px 5%;
+            text-align: center;
+            background: #f0f4fa;
+        }
+
+        .branches h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #2c3e66;
+            font-weight: 700;
+        }
+
+        .sub {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .branch {
+            padding: 20px;
+            border-radius: 15px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .branch:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .branch h4 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #2c3a66;
+        }
+
+        .branch p {
+            font-size: 13px;
+            color: #444;
+            line-height: 2rem;
+        }
+
+        .branch::before {
+            content: "NEW";
+            position: absolute;
+            top: 12px;
+            right: -25px;
+            background: #e74c3c;
+            color: #fff;
+            padding: 5px 35px;
+            font-size: 11px;
+            transform: rotate(45deg);
+            font-weight: bold;
+        }
+
+        /* ================= FOOTER (PRESERVED) ================= */
+        .footer-top {
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1588072432836-e10032774350') center/cover;
+            padding: 60px 8%;
+            color: #fff;
+        }
+
+        .footer-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* background: rgba(120, 140, 170, 0.85); */
+            background: green;
+        }
+
+        .footer-content {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+        }
+
+        .underline {
+            width: 60px;
+            height: 3px;
+            background: #ff4da6;
+            margin: 10px 0 20px;
+        }
+
+        .social-icons a {
+            color: #ff4da6;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .social-icons i {
+            background: #fff;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 10px 0;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-col p {
+            margin: 10px 0;
+        }
+
+        .footer-col i {
+            margin-right: 10px;
+            color: #ff4da6;
+        }
+
+        .footer-bottom {
+            background: #2e3440;
+            color: #ccc;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ========= WHATSAPP STYLES ========= */
+        .whatsapp-circle {
+            position: fixed;
+            right: 20px;
+            bottom: 70px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #25d366;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            z-index: 100;
+        }
+
+        .wa-chatbox {
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            width: 300px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: none;
+            animation: fadeInUp 0.4s ease;
+            z-index: 200;
+        }
+
+        .wa-header {
+            background: #25d366;
+            color: #fff;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wa-header button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .wa-body {
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .wa-footer {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .wa-footer a {
+            display: block;
+            background: #25d366;
+            color: #fff;
+            padding: 10px;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========= ANIMATION CLASSES ========= */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 0.6s ease-out;
+        }
+
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.7s ease;
+        }
+
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ========= RESPONSIVE ========= */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+                padding: 30px 5%;
+            }
+
+            .branches-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .courses {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .small-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .branches h2 {
+                font-size: 1.8rem;
+            }
+
+            .branches-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .branch::before {
+                transform: rotate(45deg) translate(5px, -5px);
+                font-size: 10px;
+                padding: 4px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .branch::before {
+                transform: rotate(45deg) translate(2px, -2px);
+                font-size: 9px;
+                padding: 3px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER WITH MOBILE MENU -->
+    <header>
+        <div class="logo">
+            <img src="https://santhinikethan.in/wp-content/uploads/2024/01/Santhi-Nikethan-1.png" alt="Logo" width="100"
+                height="70">
+        </div>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="awards.html">Awards & Achievement</a>
+            <a href="clasess.html" class="active">Classes</a>
+            <a href="team.html">Our Team</a>
+            <a href="admissions.html">Admissions Inquiry</a>
+            <a href="social-media.html">Social Media</a>
+            <a href="contact.html">Contact</a>
+            <a href="chairman-message.html">Chairman’s Message</a>
+        </nav>
+    </header>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- LEFT SIDE -->
+        <div class="left">
+            <div class="gallery slide-right">
+                <img src="Images/image 23.png" alt="School">
+                <div class="small-grid">
+                    <img src="Images/image 8.png" alt="Activity">
+                    <img src="Images/image 25.png" alt="Students">
+                </div>
+            </div>
+
+            <div class="curriculum fade-up">
+                <h2>Curriculum</h2>
+                <p>
+                    At Santhi Nikethan Educational Institutions, we provide a rigorous curriculum
+                    tailored to foster analysis and conceptualization skills, ensuring students excel
+                    in their board exams. Our enriched curriculum promotes holistic development across
+                    intellectual, social, physical, and ethical domains, catering to students from
+                    Nursery to Grade X in English Medium.
+                </p>
+            </div>
+
+            <div class="courses">
+                <div class="course-card zoom-in">
+                    <img src="Images/image 24.png" alt="Montessori">
+                    <h3>Montessori Nursery Group</h3>
+                    <p>
+                        Santhi Nikethan Educational Institutions offers a nurturing Montessori
+                        program tailored for young learners aged 3 years and above.
+                        Our Montessori curriculum for Pre-Primary I (PP-I) and Pre-Primary II (PP-II)
+                        groups focuses on fostering holistic development through hands-on learning
+                        experiences in a stimulating environment.
+                    </p>
+                </div>
+
+                <div class="course-card zoom-in">
+                    <img src="Images/image 25.png" alt="CBSE/ICSE">
+                    <h3>CBSE /ICSE Integrated Course</h3>
+                    <p>
+                        Santhi Nikethan Educational Institutions offers a comprehensive CBSE/ICSE
+                        integrated course designed for students aged 6 to 10 years, encompassing
+                        classes from I to V. Our curriculum emphasizes a holistic approach to learning,
+                        blending rigorous academic standards with experiential learning opportunities
+                        to ensure the well-rounded development of students.
+                    </p>
+                </div>
+
+                <div class="course-card zoom-in">
+                    <img src="Images/image 26.png" alt="SSC/IIT">
+                    <h3>SSC/IIT { Foundation Course }</h3>
+                    <p>
+                        Santhi Nikethan Educational Institutions provides specialized SSC/IIT
+                        Foundation courses tailored for students aged 11 to 15 years, spanning
+                        classes VI to X. Our comprehensive curriculum focuses on rigorous academic
+                        preparation, coupled with skill-building and conceptual understanding,
+                        to empower students for success in their SSC and IIT examinations.
+                    </p>
+                </div>
+
+                <div class="course-card zoom-in">
+                    <img src="Images/image 27.png" alt="SSC/Medicine">
+                    <h3>SSC/Medicine { Foundation Course }</h3>
+                    <p>
+                        Santhi Nikethan Educational Institutions offers a specialized
+                        SSC/Medicine Foundation course for students aged 11 to 15 years,
+                        spanning classes VI to X. Our comprehensive curriculum is designed
+                        to provide a strong foundation in both academic subjects and essential
+                        skills necessary for pursuing a career in medicine, preparing students
+                        for success in their SSC examinations and beyond.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="right">
+            <div class="search-box fade-up">
+                <input type="text" placeholder="Search...">
+                <button>🔍</button>
+            </div>
+
+            <div class="card zoom-in">
+                <img src="Images/image 4.png" alt="Admissions">
+                <h3>Magic Moments Early Learning</h3>
+                <p>2024 - 2025 Admissions are open, enroll now.</p>
+                <button>Enroll Now</button>
+            </div>
+
+            <div class="contact fade-up">
+                <h3>Contact Info</h3>
+                <p>"Get in touch with Santhi Nikethan Educational Institutions for transformative learning experiences."
+                </p>
+                <p><i class="fa fa-phone"></i> +91 8143303307, 040 – 24203839</p>
+                <p><i class="fa fa-envelope"></i> santhinikethaneduinst@gmail.com</p>
+                <p><i class="fa fa-location-dot"></i>
+                    MAIN BRANCH: DOOR NO : 4-7-340/P94,
+                    RAGHAVENDRA NAGAR HAYATHNAGAR,
+                    RANGA REDDY DIST PIN : 501505
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BRANCHES SECTION -->
+   <section class="branches">
+        <h2 class="fade-up">The Addresses of all Branches in Hyderabad</h2>
+        <p class="sub fade-up">Explore Santhi Nikethan's vast educational network for diverse learning and growth
+            opportunities.</p>
+        <div class="branches-grid">
+            <a href="https://maps.app.goo.gl/x1SRcUa6u2H1xkJv9"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN HIGH SCHOOL (RVN)</h4>
+                    <p> Plot No - 94, Road No - 1,<br>Raghavendra Nagar,<br>Hayath Nagar,<br>Pincode :- 501505</p>
+                    <p>PHONE: 8885554462, 9491370708.</p>
+                </div>
+            </a>
+            <a href="https://share.google/Bw5uC80Tnx4xpMiXd"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN CONCEPT SCHOOL (MUN HIGH SCHOOL)</h4>
+                    <p>Plot - No - 85, H.No - 4-34/2,<br>Munaganoor, Abdullahpurmet mandal,<br>Ranga Reddy
+                        district,Telangana<br> Pincode - 501510
+                    </p>
+                    <p>PHONE: 8885554480, 7382705383.</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/Bw8j4teGJ8GP3fV79" target="_blank"
+                style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN HIGH SCHOOL (SAC)</h4>
+                    <p> Plot No - 48, H.No -6-3-1555/C/48,<br> Sachivalaya Nagar,<br>Vanasthalipuram,<br>Pincode -
+                        500070
+                    </p>
+                    <p>PHONE: 8985823707, 7815897772.</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/JHUpSoL5vpzi5sqN7"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN HIGH SCHOOL (SAN)</h4>
+                    <p>Plot No -30,H.No:- 3-59,<br>Santhinagar,Kalvancha,Hayath Nagar,
+                        Rangareddy District,<br>Pincode:-500070</p>
+                    <p>PHONE: 8885554421, 6304565995.</p>
+                </div>
+            </a>
+            <a href="https://share.google/h00PXeaiTVSzMQDyq"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN TALENT PRIMARY SCHOOL (LCP)</h4>
+                    <p>Plot No -76, H.No 4-9-738, <br>Santhinikethan,Hdfc Bank back side line,<br>Lecturers
+                        Colony,Hayathnagar <br> Pincode 501505</p>
+                    <p>PHONE: 8885554470, 9398768054.</p>
+                </div>
+            </a>
+            <a href="https://share.google/h00PXeaiTVSzMQDyq "
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN TALENT HIGH SCHOOL (LCH)</h4>
+                    <p>Plot No- 70,<br> Lecturers Colony, <br>Hayath Nagar,<br>Pincode :- 501505 </p>
+                    <p>PHONE: 8885554465, 8885554213.</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/S1adHssJsKCaqaK29"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN UP SCHOOL (BLOOMS)</h4>
+                    <p>Plot No - 172, <br>Road No. 3 Shivam Hills Colony R. R. Nagar, <br>Hayath Nager Mandal, R. R.
+                        Dist,<br>Pincode:- 501505</p>
+                    <p>PHONE: 8885554390, 8885554532</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/7CGFpRM33Uqr5eF2A" target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN (MKN)</h4>
+                    <p> Plot No - 11/A, Sy No- 13 CA,Road No- 2,<br>Near HMDA Park Mallikarjun
+                        Nagar(N),<br>Vanasthalipuram, Mansoorabad,Hyderabad. <br> Pincode: 500068</p>
+                    <p>PHONE: 7207769281, 7207769282.</p>
+                </div>
+            </a>
+            <a href="https://share.google/Bw5uC80Tnx4xpMiXd"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN CONCEPT SCHOOL (MUN PLAY SCHOOL)</h4>
+                    <p>Plot No - 94, 95 H.No : 4-34/3/1, <br> Munaganoor,Abdullapurmet mandal,Ranga Reddy District <br>
+                        Pincode - 501510</p>
+                    <p>PHONE: 8885554980, 9989573707.</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/aRsn6RNyXe64fx3P8?g_st=ic"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN EDUCATIONAL INSTITUTIONS (GAYATHRI NAGAR)</h4>
+                    <p>Plot No - 47,<br>Gayatri Nagar Colony,<br> Anmagal, Hayath Nagar, Ranga Reddy District.<br>
+                        Pincode:-
+                        501505</p>
+                    <p>PHONE: 8121095959, 8121092929.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer-top">
+        <div class="footer-overlay"></div>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>About Our School</h3>
+                <div class="underline"></div>
+                <p>Santhi Nikethan Educational Institutions offers holistic education inspired by Rabindranath Tagore,
+                    nurturing academic excellence and character development in a serene campus setting.</p>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <div class="underline"></div>
+                <ul class="footer-links">
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="clasess.html">CLASSES</a></li>
+                    <li><a href="awards.html">AWARDS & ACHIEVEMENTS</a></li>
+                    <li><a href="contact.html">CONTACT US</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <div class="underline"></div>
+                <p><i class="fa fa-phone"></i> +91 8885554498,+91 8885554394</p>
+                <p><i class="fa fa-envelope"></i> santhinikethaneduinst@gmail.com</p>
+                <p><i class="fa fa-location-dot"></i> DOOR NO : 4-7-340/P94, RAGHAVENDRA NAGAR HAYATHNAGAR, RANGA REDDY
+                    DIST PIN: 501505.</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">Copyright © 2026 Santhi Nikethan Educational Institutions | Developed by OMAXSYS (Mob:
+        +91 9700779391)</div>
+
+    <!-- WHATSAPP BUTTONS -->
+    <a href="https://wa.me/918885554498" target="_blank" class="whatsapp-circle"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/918885554498??text=Hi%20I%20want%20admission%20details" target="_blank"
+        class="whatsapp">WhatsApp</a>
+
+    <div class="wa-chatbox" id="waBox">
+        <div class="wa-header"><span>Chat with us</span><button onclick="closeWA()">×</button></div>
+        <div class="wa-body">
+            <p>Hello 👋<br>How can we help you?</p>
+        </div>
+        <div class="wa-footer"><a href="https://wa.me/918885554498?text=Hello%20Santhi%20Nikethan" target="_blank">Start
+                Chat on WhatsApp</a></div>
+    </div>
+    <div class="whatsapp-circle" onclick="openWA()"><i class="fab fa-whatsapp"></i></div>
+
+    <script>
+        // ========== MOBILE MENU TOGGLE ==========
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        function toggleMenu() {
+            navMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        if (menuToggle) menuToggle.addEventListener('click', toggleMenu);
+        if (menuOverlay) menuOverlay.addEventListener('click', toggleMenu);
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ========== SCROLL ANIMATIONS ==========
+        const animatedElements = document.querySelectorAll('.fade-up, .zoom-in, .slide-right');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        animatedElements.forEach(el => observer.observe(el));
+
+        const branchElements = document.querySelectorAll('.branch');
+        branchElements.forEach(el => observer.observe(el));
+
+        const courseCards = document.querySelectorAll('.course-card');
+        courseCards.forEach(el => observer.observe(el));
+
+        window.addEventListener('load', () => {
+            animatedElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+            });
+            branchElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+            });
+            courseCards.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+            });
+        });
+
+        // ========== WHATSAPP FUNCTIONS ==========
+        function openWA() { document.getElementById("waBox").style.display = "block"; }
+        function closeWA() { document.getElementById("waBox").style.display = "none"; }
+
+        // Nav active state
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Santhi Nikethan - Awards & Achievements</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Montserrat", Sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* ========== HEADER WITH MOBILE MENU (SAME AS team.html) ========== */
+        header {
+            background:green;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 21px;
+        }
+
+        .nav-menu a {
+            padding: 8px 12px;
+            border: 1px solid #000;
+            text-decoration: none;
+            color: #000;
+            /* background: #8fa1bd; */
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: #000;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: calc(100vh - 75px);
+                background: #8fa1bd;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+                gap: 15px;
+                transition: left 0.4s ease-in-out;
+                box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2);
+                z-index: 999;
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                width: 100%;
+                text-align: left;
+                padding: 12px 15px;
+                font-size: 16px;
+            }
+
+            .menu-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 998;
+                display: none;
+            }
+
+            .menu-overlay.active {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo img {
+                height: 35px;
+            }
+
+            .menu-toggle {
+                font-size: 24px;
+            }
+        }
+
+        /* ================= FOOTER ================= */
+        .footer-top {
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1588072432836-e10032774350') center/cover;
+            padding: 60px 8%;
+            color: #fff;
+        }
+
+        .footer-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* background: rgba(120, 140, 170, 0.85); */
+            background: green;
+        }
+
+        .footer-content {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+        }
+
+        .underline {
+            width: 60px;
+            height: 3px;
+            background: #ff4da6;
+            margin: 10px 0 20px;
+        }
+
+        .social-icons a {
+            color: #ff4da6;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .social-icons i {
+            background: #fff;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 10px 0;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-col p {
+            margin: 10px 0;
+        }
+
+        .footer-col i {
+            margin-right: 10px;
+            color: #ff4da6;
+        }
+
+        .footer-bottom {
+            background: #2e3440;
+            color: #ccc;
+            padding: 20px;
+            text-align: center;
+        }
+
+        @media(max-width:900px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========= HERO SECTION ========= */
+        .hero-awards {
+            background: linear-gradient(135deg, #1e2a5e 0%, #2c3e66 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-awards::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 105, 180, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-awards::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-awards h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff, #ffd6e8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-awards p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* ========= SECOND SECTION HEADING ========= */
+        .awards-heading-section {
+            text-align: center;
+            padding: 60px 20px 30px 20px;
+            background: linear-gradient(135deg, #f4f4f4 0%, #e9ecef 100%);
+        }
+
+        .awards-heading-section h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e2a5e, #c2185b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .awards-heading-section p {
+            font-size: 1.2rem;
+            color: #4a627a;
+            font-weight: 500;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .awards-heading-section:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #ff69b4;
+            margin: 20px auto 0;
+            border-radius: 4px;
+        }
+
+        /* ========= TIMELINE CORE STYLES ========= */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 20px auto 60px auto;
+            padding: 20px 20px 40px 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, #ff69b4, #ffb6c1, #ff69b4);
+            top: 40px;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .year-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff69b4;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 20;
+            text-align: center;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+            border: 2px solid white;
+            white-space: nowrap;
+        }
+
+        .timeline-year-group {
+            position: relative;
+            margin-bottom: 70px;
+        }
+
+        .timeline-item {
+            padding: 15px 30px;
+            position: relative;
+            width: 50%;
+            margin-bottom: 30px;
+        }
+
+        .left {
+            left: 0;
+            text-align: right;
+            padding-right: 50px;
+        }
+
+        .right {
+            left: 50%;
+            text-align: left;
+            padding-left: 50px;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border: 4px solid #ff69b4;
+            top: 35px;
+            border-radius: 50%;
+            z-index: 15;
+            box-shadow: 0 0 0 4px rgba(255, 105, 180, 0.2);
+        }
+
+        .left::after {
+            right: -10px;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .card-custom {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-bottom: 5px solid #ff69b4;
+            height: 100%;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-custom img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 18px;
+        }
+
+        .card-custom h5 {
+            color: #c2185b;
+            font-weight: 700;
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .card-custom p {
+            color: #2d3e50;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .award-date {
+            display: inline-block;
+            background: #f0f2f5;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #ff69b4;
+            margin-top: 10px;
+        }
+
+        /* ========= WHY CHOOSE US SECTION - 3 CARDS PER ROW ========= */
+        .pillars-section {
+            background: #ffffff;
+            padding: 60px 5%;
+        }
+
+        .pillars-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pillars-heading {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2c3e66;
+            margin-bottom: 15px;
+        }
+
+        .pillars-sub {
+            text-align: center;
+            color: #5a6e8a;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* 3 CARDS PER ROW GRID */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .pillar-card {
+            background: #fefefe;
+            border-radius: 28px;
+            padding: 28px 22px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 105, 180, 0.15);
+            height: 100%;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+            border-color: #ff69b4;
+        }
+
+        .pillar-icon {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(145deg, #ffeff4, #ffe0ea);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: #ff69b4;
+        }
+
+        .pillar-card h4 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1e2a5e;
+            margin-bottom: 15px;
+        }
+
+        .pillar-card p {
+            color: #4a5b7a;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* ========= BRANCHES SECTION ========= */
+        .branches {
+            padding: 80px 5%;
+            text-align: center;
+            background: #f0f4fa;
+        }
+
+        .branches h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #2c3e66;
+            font-weight: 700;
+        }
+
+        .sub {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .branch {
+            padding: 20px;
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid #333;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .branch:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .branch h4 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #2c3a66;
+        }
+
+        .branch p {
+            font-size: 13px;
+            color: #444;
+            line-height: 2rem;
+        }
+
+        .branch::before {
+            content: "NEW";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #e74c3c;
+            color: #fff;
+            padding: 5px 25px;
+            font-size: 12px;
+            transform: rotate(45deg) translate(30%, -50%);
+        }
+
+        /* ========= WHATSAPP STYLES ========= */
+        .whatsapp-circle {
+            position: fixed;
+            right: 20px;
+            bottom: 70px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #25d366;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            z-index: 100;
+        }
+
+        .wa-chatbox {
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            width: 300px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: none;
+            animation: fadeInUp 0.4s ease;
+            z-index: 200;
+        }
+
+        .wa-header {
+            background: #25d366;
+            color: #fff;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wa-header button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .wa-body {
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .wa-footer {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .wa-footer a {
+            display: block;
+            background: #25d366;
+            color: #fff;
+            padding: 10px;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========= ANIMATION CLASSES ========= */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 0.6s ease-out;
+        }
+
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ========= RESPONSIVE ========= */
+        @media (max-width: 992px) {
+            .pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .branches-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-awards h1 {
+                font-size: 2.2rem;
+            }
+
+            .awards-heading-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 60px;
+                padding-right: 20px;
+                text-align: left;
+            }
+
+            .left,
+            .right {
+                left: 0;
+                padding-left: 60px;
+                padding-right: 20px;
+            }
+
+            .timeline-item::after {
+                left: 12px;
+                right: auto;
+            }
+
+            .year-marker {
+                left: 20px;
+                transform: translateX(0);
+                font-size: 1rem;
+                padding: 5px 18px;
+            }
+
+            .left {
+                text-align: left;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .branches-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-awards h1 {
+                font-size: 1.8rem;
+            }
+
+            .awards-heading-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .branch::before {
+                transform: rotate(45deg) translate(5px, -5px);
+                font-size: 10px;
+                padding: 4px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR WITH MOBILE MENU ================= -->
+    <header>
+        <div class="logo">
+            <img src="https://santhinikethan.in/wp-content/uploads/2024/01/Santhi-Nikethan-1.png" alt="Logo" width="100"
+                height="70">
+        </div>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="awards.html" class="active">Awards & Achievement</a>
+            <a href="clasess.html">Classes</a>
+            <a href="team.html">Our Team</a>
+            <a href="admissions.html">Admissions Inquiry</a>
+            <a href="social-media.html">Social Media</a>
+            <a href="contact.html">Contact</a>
+            <a href="chairman-message.html">Chairman’s Message</a>
+        </nav>
+    </header>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+
+    <!-- SECOND SECTION: Awards heading -->
+    <div class="awards-heading-section fade-up">
+        <h2>Awards & Achievements</h2>
+    </div>
+
+    <!-- Timeline Section with exactly FOUR CARDS -->
+    <div class="main-content">
+        <div class="timeline">
+            <!-- GROUP 1: 2019 - Two Cards -->
+            <div class="timeline-year-group">
+                <div class="year-marker" style="top: -20px;">⭐ 2019 ⭐</div>
+
+                <div class="timeline-item left zoom-in">
+                    <div class="card-custom">
+                        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&h=400&fit=crop"
+                            alt="Best Pre-School Award">
+                        <h5>🏅 Best Pre-School Award</h5>
+                        <p>National Education Excellence honored our early childhood program for holistic development,
+                            safety, and innovative curriculum. Recognized as a pioneer in foundational learning across
+                            Telangana.</p>
+                        <div class="award-date"><i class="fas fa-calendar-alt"></i> July 2019</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item right zoom-in">
+                    <div class="card-custom">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&h=400&fit=crop"
+                            alt="Best Chain Award">
+                        <h5>🏆 Best Chain of Secondary School Certificates Award</h5>
+                        <p><strong>Telangana's prestigious recognition 2019</strong> – Santhi Nikethan Educational
+                            Institutions received this accolade for outstanding academic results and secondary school
+                            excellence across all branches.</p>
+                        <div class="award-date"><i class="fas fa-trophy"></i> November 2019 | State Award</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GROUP 2: 2022 - Two Cards (total 4) -->
+            <div class="timeline-year-group">
+                <div class="year-marker" style="top: -20px;">⭐ 2022 ⭐</div>
+
+                <div class="timeline-item left zoom-in">
+                    <div class="card-custom">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop"
+                            alt="National Impact Award">
+                        <h5>🇮🇳 National Impact Award</h5>
+                        <p>Ranked among Top 10 CBSE chains in South India for consistent academic performance, student
+                            empowerment, and innovative pedagogy. A landmark achievement for our community.</p>
+                        <div class="award-date"><i class="fas fa-award"></i> May 2022</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item right zoom-in">
+                    <div class="card-custom">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&h=400&fit=crop"
+                            alt="Best Faculty Development">
+                        <h5>👩‍🏫 Faculty Development Excellence</h5>
+                        <p>Recognized for continuous teacher training, innovation labs, and mentoring programs that
+                            uplift educational quality. Honored by the National Council for Teacher Innovation.</p>
+                        <div class="award-date"><i class="fas fa-chalkboard-user"></i> September 2022</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE US SECTION - 3 CARDS PER ROW -->
+    <div class="pillars-section">
+        <div class="pillars-container">
+            <div class="pillars-heading fade-up">Awards & Achievements</div>
+            <div class="pillars-sub fade-up">Celebrating Excellence and Student Success</div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card zoom-in">
+                    <div class="pillar-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Consistent Academic Performance</h4>
+                    <p>Students actively participate in inter-school, district, and regional competitions such as
+                        quizzes, science fairs, olympiads, debates, and academic contests, earning recognition and
+                        appreciation.</p>
+                </div>
+                <div class="pillar-card zoom-in">
+                    <div class="pillar-icon"><i class="fas fa-users"></i></div>
+                    <h4>Inter-School & External Competitions</h4>
+                    <p>Students actively participate in inter-school, district, and regional competitions such as
+                        quizzes, science fairs, olympiads, debates, and academic contests, earning recognition and
+                        appreciation.</p>
+                </div>
+                <div class="pillar-card zoom-in">
+                    <div class="pillar-icon"><i class="fas fa-futbol"></i></div>
+                    <h4>Sports Participation & Recognition</h4>
+                    <p>Our students engage in various indoor and outdoor sports, developing physical fitness,
+                        teamwork, and leadership skills. Participation in sports competitions contributes to
+                        balanced growth and discipline.</p>
+                </div>
+                <div class="pillar-card zoom-in">
+                    <div class="pillar-icon"><i class="fas fa-palette"></i></div>
+                    <h4>Arts, Culture & Expression</h4>
+                    <p>Santhi Nikethan encourages creativity through dance, music, drama, art, and cultural
+                        celebrations. Students receive recognition for their talent and active participation in
+                        cultural programmes and events.</p>
+                </div>
+                <div class="pillar-card zoom-in">
+                    <div class="pillar-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h4>Committed & Experienced Educators</h4>
+                    <p>Our dedicated teaching faculty play a vital role in student success through mentorship,
+                        innovative teaching practices, and continuous academic support, ensuring every learner
+                        reaches their potential.</p>
+                </div>
+                <div class="pillar-card zoom-in">
+                    <div class="pillar-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h4>Community Engagement & Awareness</h4>
+                    <p>Students participate in social awareness programmes, environmental initiatives, and community
+                        service activities, helping them develop empathy, responsibility, and strong moral values.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= BRANCHES SECTION ========= -->
+ <section class="branches">
+        <h2 class="fade-up">The Addresses of all Branches in Hyderabad</h2>
+        <p class="sub fade-up">Explore Santhi Nikethan's vast educational network for diverse learning and growth
+            opportunities.</p>
+        <div class="branches-grid">
+            <a href="https://maps.app.goo.gl/x1SRcUa6u2H1xkJv9"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN HIGH SCHOOL (RVN)</h4>
+                    <p> Plot No - 94, Road No - 1,<br>Raghavendra Nagar,<br>Hayath Nagar,<br>Pincode :- 501505</p>
+                    <p>PHONE: 8885554462, 9491370708.</p>
+                </div>
+            </a>
+            <a href="https://share.google/Bw5uC80Tnx4xpMiXd"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN CONCEPT SCHOOL (MUN HIGH SCHOOL)</h4>
+                    <p>Plot - No - 85, H.No - 4-34/2,<br>Munaganoor, Abdullahpurmet mandal,<br>Ranga Reddy
+                        district,Telangana<br> Pincode - 501510
+                    </p>
+                    <p>PHONE: 8885554480, 7382705383.</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/Bw8j4teGJ8GP3fV79" target="_blank"
+                style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN HIGH SCHOOL (SAC)</h4>
+                    <p> Plot No - 48, H.No -6-3-1555/C/48,<br> Sachivalaya Nagar,<br>Vanasthalipuram,<br>Pincode -
+                        500070
+                    </p>
+                    <p>PHONE: 8985823707, 7815897772.</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/JHUpSoL5vpzi5sqN7"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN HIGH SCHOOL (SAN)</h4>
+                    <p>Plot No -30,H.No:- 3-59,<br>Santhinagar,Kalvancha,Hayath Nagar,
+                        Rangareddy District,<br>Pincode:-500070</p>
+                    <p>PHONE: 8885554421, 6304565995.</p>
+                </div>
+            </a>
+            <a href="https://share.google/h00PXeaiTVSzMQDyq"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN TALENT PRIMARY SCHOOL (LCP)</h4>
+                    <p>Plot No -76, H.No 4-9-738, <br>Santhinikethan,Hdfc Bank back side line,<br>Lecturers
+                        Colony,Hayathnagar <br> Pincode 501505</p>
+                    <p>PHONE: 8885554470, 9398768054.</p>
+                </div>
+            </a>
+            <a href="https://share.google/h00PXeaiTVSzMQDyq "
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN TALENT HIGH SCHOOL (LCH)</h4>
+                    <p>Plot No- 70,<br> Lecturers Colony, <br>Hayath Nagar,<br>Pincode :- 501505 </p>
+                    <p>PHONE: 8885554465, 8885554213.</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/S1adHssJsKCaqaK29"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN UP SCHOOL (BLOOMS)</h4>
+                    <p>Plot No - 172, <br>Road No. 3 Shivam Hills Colony R. R. Nagar, <br>Hayath Nager Mandal, R. R.
+                        Dist,<br>Pincode:- 501505</p>
+                    <p>PHONE: 8885554390, 8885554532</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/7CGFpRM33Uqr5eF2A" target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN (MKN)</h4>
+                    <p> Plot No - 11/A, Sy No- 13 CA,Road No- 2,<br>Near HMDA Park Mallikarjun
+                        Nagar(N),<br>Vanasthalipuram, Mansoorabad,Hyderabad. <br> Pincode: 500068</p>
+                    <p>PHONE: 7207769281, 7207769282.</p>
+                </div>
+            </a>
+            <a href="https://share.google/Bw5uC80Tnx4xpMiXd"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN CONCEPT SCHOOL (MUN PLAY SCHOOL)</h4>
+                    <p>Plot No - 94, 95 H.No : 4-34/3/1, <br> Munaganoor,Abdullapurmet mandal,Ranga Reddy District <br>
+                        Pincode - 501510</p>
+                    <p>PHONE: 8885554980, 9989573707.</p>
+                </div>
+            </a>
+            <a href="https://maps.app.goo.gl/aRsn6RNyXe64fx3P8?g_st=ic"
+                target="_blank" style="text-decoration:none; color:inherit;">
+                <div class="branch zoom-in">
+                    <h4>SANTHI NIKETHAN EDUCATIONAL INSTITUTIONS (GAYATHRI NAGAR)</h4>
+                    <p>Plot No - 47,<br>Gayatri Nagar Colony,<br> Anmagal, Hayath Nagar, Ranga Reddy District.<br>
+                        Pincode:-
+                        501505</p>
+                    <p>PHONE: 8121095959, 8121092929.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer-top">
+        <div class="footer-overlay"></div>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>About Our School</h3>
+                <div class="underline"></div>
+                <p>Santhi Nikethan Educational Institutions offers holistic education inspired by Rabindranath Tagore,
+                    nurturing academic excellence and character development in a serene campus setting.</p>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <div class="underline"></div>
+                <ul class="footer-links">
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="clasess.html">CLASSES</a></li>
+                    <li><a href="awards.html">AWARDS & ACHIEVEMENTS</a></li>
+                    <li><a href="contact.html">CONTACT US</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <div class="underline"></div>
+                <p><i class="fa fa-phone"></i> +91 8885554498,+91 8885554394</p>
+                <p><i class="fa fa-envelope"></i> santhinikethaneduinst@gmail.com</p>
+                <p><i class="fa fa-location-dot"></i> DOOR NO : 4-7-340/P94, RAGHAVENDRA NAGAR HAYATHNAGAR, RANGA REDDY
+                    DIST PIN: 501505.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        Copyright © 2026 Santhi Nikethan Educational Institutions | Developed by OMAXSYS (Mob: +91 9700779391)
+    </div>
+
+    <!-- WHATSAPP BUTTONS -->
+    <a href="https://wa.me/918885554498" target="_blank" class="whatsapp-circle"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/918885554498??text=Hi%20I%20want%20admission%20details" target="_blank"
+        class="whatsapp">WhatsApp</a>
+
+    <div class="wa-chatbox" id="waBox">
+        <div class="wa-header"><span>Chat with us</span><button onclick="closeWA()">×</button></div>
+        <div class="wa-body">
+            <p>Hello 👋<br>How can we help you?</p>
+        </div>
+        <div class="wa-footer"><a href="https://wa.me/918885554498?text=Hello%20Santhi%20Nikethan" target="_blank">Start
+                Chat on WhatsApp</a></div>
+    </div>
+    <div class="whatsapp-circle" onclick="openWA()"><i class="fab fa-whatsapp"></i></div>
+
+    <script>
+        // ========== MOBILE MENU TOGGLE ==========
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        function toggleMenu() {
+            navMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        if (menuToggle) menuToggle.addEventListener('click', toggleMenu);
+        if (menuOverlay) menuOverlay.addEventListener('click', toggleMenu);
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ========== SCROLL ANIMATIONS ==========
+        const animatedElements = document.querySelectorAll('.fade-up, .zoom-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        animatedElements.forEach(el => observer.observe(el));
+
+        const branchElements = document.querySelectorAll('.branch');
+        branchElements.forEach(el => observer.observe(el));
+
+        const timelineCards = document.querySelectorAll('.card-custom');
+        timelineCards.forEach(el => observer.observe(el));
+
+        const pillarCards = document.querySelectorAll('.pillar-card');
+        pillarCards.forEach(el => observer.observe(el));
+
+        window.addEventListener('load', () => {
+            animatedElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+            });
+            branchElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+            });
+            timelineCards.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+            });
+            pillarCards.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+            });
+        });
+
+        // ========== WHATSAPP FUNCTIONS ==========
+        function openWA() { document.getElementById("waBox").style.display = "block"; }
+        function closeWA() { document.getElementById("waBox").style.display = "none"; }
+
+        // Nav active state handling
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
